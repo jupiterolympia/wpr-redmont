@@ -1,74 +1,1041 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Workers' Progressive Party | Commonwealth of Redmont</title>
+  <title>Workers' Party of Redmont (WPR) | Official Party Portal</title>
+  <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&family=Oswald:wght@600;700&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'media',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Oswald', 'Inter', 'sans-serif'],
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+          colors: {
+            wpr: {
+              red: '#b91c1c',
+              dark: '#991b1b',
+              light: '#fef2f2',
+            },
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* Editorial tab states */
+    .guide-tab-btn.active {
+      background-color: #b91c1c;
+      color: #ffffff;
+      border-color: #b91c1c;
+    }
+    @media (prefers-color-scheme: dark) {
+      .guide-tab-btn.active {
+        background-color: #dc2626;
+        border-color: #dc2626;
+        color: #ffffff;
+      }
+    }
+    .copy-cmd {
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .copy-cmd:hover {
+      border-color: #b91c1c;
+    }
+    /* Smooth scroll-reveal animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    /* Parallax layers in hero */
+    .parallax-bg {
+      will-change: transform;
+      transition: transform 0.08s linear;
+    }
+    .parallax-fg {
+      will-change: transform;
+      transition: transform 0.08s linear;
+    }
+  </style>
 </head>
-<body class="bg-slate-50 text-slate-900 font-sans antialiased">
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 font-sans antialiased selection:bg-red-700 selection:text-white transition-colors duration-200">
 
-  <!-- Navbar -->
-  <header class="bg-white border-b border-slate-200 sticky top-0 z-50">
-    <div class="max-w-5xl mx-auto px-6 py-4 flex justify-between items-center">
-      <div class="font-bold text-xl tracking-tight text-red-700">WPR</div>
-      <nav class="space-x-6 text-sm font-medium text-slate-600">
-        <a href="#platform" class="hover:text-red-700 transition">Platform</a>
-        <a href="#leadership" class="hover:text-red-700 transition">Leadership</a>
-        <a href="YOUR_DISCORD_INVITE_HERE" class="bg-red-700 text-white px-4 py-2 rounded-lg hover:bg-red-800 transition">Join Discord</a>
-      </nav>
+  <!-- Toast Notification (replaces alert) -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 hidden transform transition-all duration-300 translate-y-2 opacity-0">
+    <div class="bg-slate-900 dark:bg-slate-800 text-white px-4 py-3 rounded-xl shadow-xl border border-slate-700 flex items-center gap-2.5 text-sm font-medium">
+      <svg class="w-4 h-4 text-emerald-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+      </svg>
+      <span id="toast-message">Copied to clipboard.</span>
+    </div>
+  </div>
+
+  <!-- 1. Sticky Header & Navigation -->
+  <header class="sticky top-0 z-40 bg-white/95 dark:bg-slate-950/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 transition-colors">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Brand Mark (Stacked editorial style) -->
+        <a href="#overview" class="flex flex-col leading-none group shrink-0">
+          <span class="font-display text-2xl sm:text-3xl font-bold uppercase tracking-tight text-slate-900 dark:text-white group-hover:text-red-700 dark:group-hover:text-red-400 transition">
+            Workers' Party
+          </span>
+          <div class="flex items-center gap-1.5 mt-1">
+            <span class="h-0.5 w-6 bg-red-700 dark:bg-red-500"></span>
+            <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-red-700 dark:text-red-400">
+              Of Redmont
+            </span>
+            <span class="h-0.5 w-6 bg-red-700 dark:bg-red-500"></span>
+          </div>
+        </a>
+
+        <!-- Desktop Nav Links -->
+        <nav class="hidden lg:flex items-center gap-6 text-xs font-bold uppercase tracking-wider text-slate-800 dark:text-slate-200">
+          <a href="#overview" class="text-red-700 dark:text-red-400 hover:text-red-800 dark:hover:text-red-300 transition">Home</a>
+          <a href="#platform" class="hover:text-red-700 dark:hover:text-red-400 transition">Platform</a>
+          <a href="#committee" class="hover:text-red-700 dark:hover:text-red-400 transition">Committee</a>
+          <a href="#dispatches" class="hover:text-red-700 dark:hover:text-red-400 transition">Dispatches</a>
+          <div class="flex items-center gap-2.5 ml-2">
+            <a href="https://discord.gg/your-invite" target="_blank" rel="noopener noreferrer" class="bg-slate-900 dark:bg-red-600 hover:bg-red-700 dark:hover:bg-red-500 text-white px-5 py-2.5 text-xs font-bold uppercase tracking-widest transition">
+              Join Discord
+            </a>
+            <a href="#new-player-help" class="border-2 border-slate-900 dark:border-slate-200 text-slate-900 dark:text-slate-100 hover:bg-slate-900 hover:text-white dark:hover:bg-slate-100 dark:hover:text-slate-900 px-5 py-2 text-xs font-bold uppercase tracking-widest transition">
+              Player Help
+            </a>
+          </div>
+        </nav>
+
+        <!-- Mobile Menu Toggle -->
+        <button id="mobile-menu-btn" aria-label="Toggle navigation menu" class="lg:hidden p-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+          <svg id="hamburger-icon" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <svg id="close-icon" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 px-4 pt-2 pb-4 space-y-1 shadow-lg">
+      <a href="#overview" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800">Home</a>
+      <a href="#platform" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800">Platform</a>
+      <a href="#committee" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800">Central Committee</a>
+      <a href="#dispatches" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800">Dispatches</a>
+      <a href="#new-player-help" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800">New Player Help</a>
+      <a href="https://discord.gg/your-invite" target="_blank" rel="noopener noreferrer" class="mobile-link block mt-2 text-center bg-slate-900 dark:bg-red-600 text-white px-4 py-2.5 text-xs font-bold uppercase tracking-widest">
+        Join Discord
+      </a>
     </div>
   </header>
 
-  <!-- Hero Section -->
-  <section class="max-w-5xl mx-auto px-6 py-20 text-center">
-    <span class="text-xs font-semibold uppercase tracking-widest text-red-700 bg-red-50 px-3 py-1 rounded-full">Commonwealth of Redmont</span>
-    <h1 class="mt-6 text-4xl md:text-5xl font-extrabold tracking-tight text-slate-900">
-      Building a Fairer Future for Every Citizen
-    </h1>
-    <p class="mt-4 text-lg text-slate-600 max-w-2xl mx-auto">
-      The Workers' Progressive Party fights for transparent governance, strong worker protections, and smart urban development across Redmont.
-    </p>
-    <div class="mt-8 flex justify-center gap-4">
-      <a href="#platform" class="bg-slate-900 text-white px-6 py-3 rounded-lg font-medium hover:bg-slate-800 transition">Read Our Platform</a>
-      <a href="YOUR_DISCORD_INVITE_HERE" class="bg-white border border-slate-300 text-slate-700 px-6 py-3 rounded-lg font-medium hover:bg-slate-100 transition">Get Involved</a>
-    </div>
-  </section>
+  <main id="overview">
+    <!-- 2. Editorial Split Hero (Brandon-for-Chicago inspired layout) -->
+    <section id="hero" class="bg-white dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800 overflow-hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20">
+        <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <!-- Left: Bold Two-Tone Serif Headline + Dual Rectangular CTAs -->
+          <div class="lg:col-span-5">
+            <h1 class="font-serif font-extrabold text-5xl sm:text-6xl leading-[1.06] tracking-tight text-slate-900 dark:text-white">
+              A Party for You;<br /><span class="text-red-700 dark:text-red-500">A Party for Everyone.
+            </h1>
+            <div class="mt-8 flex flex-wrap gap-3">
+              <a href=" https://discord.gg/dbxRRkz6bT" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center bg-slate-900 dark:bg-red-600 hover:bg-red-700 dark:hover:bg-red-500 text-white px-8 py-3.5 text-xs font-bold uppercase tracking-widest transition">
+                Join Discord
+              </a>
+              <a href="#platform" class="inline-flex items-center justify-center border-2 border-slate-900 dark:border-slate-200 text-slate-900 dark:text-slate-100 hover:bg-slate-900 hover:text-white dark:hover:bg-slate-100 dark:hover:text-slate-900 px-8 py-3.5 text-xs font-bold uppercase tracking-widest transition">
+                Read Platform
+              </a>
+            </div>
+          </div>
 
-  <!-- Platform Pillars -->
-  <section id="platform" class="bg-white border-y border-slate-200 py-16">
-    <div class="max-w-5xl mx-auto px-6">
-      <h2 class="text-2xl font-bold text-center mb-12">Core Platform</h2>
-      <div class="grid md:grid-cols-3 gap-8">
-        <div class="p-6 rounded-xl bg-slate-50 border border-slate-100">
-          <h3 class="font-semibold text-lg text-red-700">New-Player Support</h3>
-          <p class="mt-2 text-sm text-slate-600">Accessible aid packs, fair starter housing, and clear pathways for new citizens to thrive in Redmont.</p>
-        </div>
-        <div class="p-6 rounded-xl bg-slate-50 border border-slate-100">
-          <h3 class="font-semibold text-lg text-red-700">Fair Taxation & Economy</h3>
-          <p class="mt-2 text-sm text-slate-600">Balanced fiscal policy that protects everyday workers and prevents predatory eviction penalties.</p>
-        </div>
-        <div class="p-6 rounded-xl bg-slate-50 border border-slate-100">
-          <h3 class="font-semibold text-lg text-red-700">Transparent Governance</h3>
-          <p class="mt-2 text-sm text-slate-600">Accountable leadership, open party charters, and policies written for the public good.</p>
+          <!-- Right: Large Rounded Feature Image Slot -->
+          <div class="lg:col-span-7">
+            <div class="relative rounded-2xl overflow-hidden bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg aspect-[16/10]">
+              <img
+                src="https://placehold.co/1200x750/991b1b/ffffff?text=WPR+Banner+or+Screenshot"
+                alt="Workers' Party of Redmont banner placeholder"
+                class="w-full h-full object-cover"
+                onerror="this.src='https://placehold.co/1200x750/1e293b/ffffff?text=Workers+Party+of+Redmont'"
+              />
+            </div>
+          </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Leadership -->
-  <section id="leadership" class="max-w-5xl mx-auto px-6 py-16 text-center">
-    <h2 class="text-2xl font-bold mb-8">Party Leadership</h2>
-    <div class="inline-block px-8 py-6 bg-white rounded-xl border border-slate-200 shadow-sm">
-      <div class="font-semibold text-lg">Central Committee Chair</div>
-      <div class="text-sm text-slate-500 mt-1">Lucas / Your In-Game Name</div>
-    </div>
-  </section>
+    <!-- 3. Core Platform (Official WPR Platform) -->
+    <section id="platform" class="py-16 sm:py-20 bg-slate-50 dark:bg-slate-950 transition-colors reveal">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-3 border-b border-slate-200 dark:border-slate-800 pb-5">
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-widest text-red-700 dark:text-red-400">Official Party Platform</span>
+            <h2 class="mt-1.5 text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">Workers' Party Platform</h2>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 max-w-md sm:text-right">
+            Updated December 22nd, 2026
+          </p>
+        </div>
 
-  <!-- Footer -->
-  <footer class="border-t border-slate-200 py-8 text-center text-sm text-slate-500">
-    Workers' Progressive Party (WPR) &bull; DemocracyCraft
+        <div class="grid lg:grid-cols-3 gap-6 items-start">
+          <!-- Pillar 1: Market Regulation and Consumer Protections -->
+          <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-sm">
+            <div class="flex items-center gap-2 mb-4 pb-3 border-b border-slate-100 dark:border-slate-800">
+              <span class="w-2.5 h-2.5 rounded-full bg-red-700 dark:bg-red-500 shrink-0"></span>
+              <h3 class="font-display text-lg sm:text-xl font-bold uppercase text-red-700 dark:text-red-400 leading-tight">
+                Market Regulation &amp; Consumer Protections
+              </h3>
+            </div>
+            <ul class="space-y-4 text-sm">
+              <li>
+                <h4 class="font-bold text-slate-900 dark:text-white">Make Price Gouging Illegal</h4>
+                <p class="mt-1 text-slate-600 dark:text-slate-400 leading-relaxed">
+                  Pass a bill that makes it a crime to exploit new players through excessive prices of goods, and deceptively placed shops.
+                </p>
+              </li>
+              <li>
+                <h4 class="font-bold text-slate-900 dark:text-white">Institute a Limit on the Number of Rentals a Player Can Lease</h4>
+                <p class="mt-1 text-slate-600 dark:text-slate-400 leading-relaxed">
+                  New players are constantly struggling to find available apartments, and opportunists rent up a large amount of them to re-sell at increased rates. We should make this impossible by limiting the amount of rentals a player can lease at one time.
+                </p>
+              </li>
+              <li>
+                <h4 class="font-bold text-slate-900 dark:text-white">Create Government Owned and Operated Chestshops</h4>
+                <p class="mt-1 text-slate-600 dark:text-slate-400 leading-relaxed">
+                  Pass a bill that requires a government operated chestshop with prices regulated based on the average market value to be built and maintained, ensuring trades can always sell their goods reliably to an honest partner.
+                </p>
+              </li>
+              <li>
+                <h4 class="font-bold text-slate-900 dark:text-white">Adopt Union Shop and Agency Shop Protections</h4>
+                <p class="mt-1 text-slate-600 dark:text-slate-400 leading-relaxed">
+                  Pass a bill protecting organized labor by legalizing unions and agency shop agreements, ensuring all workers who benefit from collective bargaining agreements support the union representing them.
+                </p>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Pillar 2: Public Works and Financial and Monetary Reform -->
+          <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-sm">
+            <div class="flex items-center gap-2 mb-4 pb-3 border-b border-slate-100 dark:border-slate-800">
+              <span class="w-2.5 h-2.5 rounded-full bg-red-700 dark:bg-red-500 shrink-0"></span>
+              <h3 class="font-display text-lg sm:text-xl font-bold uppercase text-red-700 dark:text-red-400 leading-tight">
+                Public Works &amp; Financial and Monetary Reform
+              </h3>
+            </div>
+            <ul class="space-y-4 text-sm">
+              <li>
+                <h4 class="font-bold text-slate-900 dark:text-white">Create a Massive Public Works Program</h4>
+                <p class="mt-1 text-slate-600 dark:text-slate-400 leading-relaxed">
+                  Direct investment and labor into large-scale infrastructure and civic development projects across Redmont to revitalize public spaces and create community assets.
+                </p>
+              </li>
+              <li>
+                <h4 class="font-bold text-slate-900 dark:text-white">Abolish Banking Anonymity</h4>
+                <p class="mt-1 text-slate-600 dark:text-slate-400 leading-relaxed">
+                  Pass a bill requiring private banks to disclose their information to the government. Anonymity has made compliance extremely difficult and has led to the many fraudulent banks.
+                </p>
+              </li>
+              <li>
+                <h4 class="font-bold text-slate-900 dark:text-white">Abolish or Reform Balance Tax</h4>
+                <p class="mt-1 text-slate-600 dark:text-slate-400 leading-relaxed">
+                  The balance tax, while lucrative, is easily avoidable by moving money from your in-game balance into banks. Either removing it, or removing the financial institution exemption, would stop needlessly propping up the private banking industry, allow people to keep money in their pockets, where it's more likely to be used, and encourage banks to provide more meaningful services that don't involve tax evasion.
+                </p>
+              </li>
+              <li>
+                <h4 class="font-bold text-slate-900 dark:text-white">Increase Property Tax on Large Land-Owners</h4>
+                <p class="mt-1 text-slate-600 dark:text-slate-400 leading-relaxed">
+                  Plots are the main form of valuable capital in Redmont, and with a much larger playerbase, along with rampant deflation, plot prices only keep increasing. By increasing property tax, we can not only discourage land hoarding, but also introduce a new stream of revenue.
+                </p>
+              </li>
+              <li>
+                <h4 class="font-bold text-slate-900 dark:text-white">Reform Financial and Legal Entity Legislation</h4>
+                <p class="mt-1 text-slate-600 dark:text-slate-400 leading-relaxed">
+                  The new economy laws that have been instituted in the past several administrations are needlessly complex, regulate issues that aren't prevalent, and are often riddled with AI-generated text and ideas. Significant reform is needed.
+                </p>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Pillar 3: Achieve Socialized Housing and End the Housing Crisis -->
+          <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-sm">
+            <div class="flex items-center gap-2 mb-4 pb-3 border-b border-slate-100 dark:border-slate-800">
+              <span class="w-2.5 h-2.5 rounded-full bg-red-700 dark:bg-red-500 shrink-0"></span>
+              <h3 class="font-display text-lg sm:text-xl font-bold uppercase text-red-700 dark:text-red-400 leading-tight">
+                Achieve Socialized Housing &amp; End the Housing Crisis
+              </h3>
+            </div>
+            <ul class="space-y-4 text-sm">
+              <li>
+                <h4 class="font-bold text-slate-900 dark:text-white">Expand Protections Against Eviction</h4>
+                <p class="mt-1 text-slate-600 dark:text-slate-400 leading-relaxed">
+                  Provide actual recourse for players who are evicted from their rentals. Many players are completely left to the desires of the owner of their plot, with little to no regard for established business or residences.
+                </p>
+              </li>
+              <li>
+                <h4 class="font-bold text-slate-900 dark:text-white">Enshrine Tenant Unions into Law</h4>
+                <p class="mt-1 text-slate-600 dark:text-slate-400 leading-relaxed">
+                  Pass a bill that provides legal recognition to tenant unions and enables them to organize and bargain collectively.
+                </p>
+              </li>
+              <li>
+                <h4 class="font-bold text-slate-900 dark:text-white">Subsidize and Support Development of Co-Operative Housing</h4>
+                <p class="mt-1 text-slate-600 dark:text-slate-400 leading-relaxed">
+                  Pass a bill that establishes clear guidelines for co-operatively owned homes and apartment complexes.
+                </p>
+              </li>
+              <li>
+                <h4 class="font-bold text-slate-900 dark:text-white">Institute Government-Owned Housing</h4>
+                <p class="mt-1 text-slate-600 dark:text-slate-400 leading-relaxed">
+                  Require the government to construct and maintain low-to-no-cost housing units for a limited time to help incoming players get established.
+                </p>
+              </li>
+              <li>
+                <h4 class="font-bold text-slate-900 dark:text-white">Open and Operate a Nonprofit Housing Complex</h4>
+                <p class="mt-1 text-slate-600 dark:text-slate-400 leading-relaxed">
+                  Commit party and civic resources to establishing a safe, affordable, and reliable sanctuary for new players to find immediate shelter and guidance as they begin their adventures on the server.
+                </p>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Central Committee (Exactly 5 Members) -->
+    <section id="committee" class="py-16 sm:py-20 bg-white dark:bg-slate-900 border-y border-slate-200 dark:border-slate-800 transition-colors reveal">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-3 border-b border-slate-200 dark:border-slate-800 pb-5">
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-widest text-red-700 dark:text-red-400">Party Leadership</span>
+            <h2 class="mt-1.5 text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight"> Central Committee</h2>
+          </div>
+          <p class="text-sm text-slate-600 dark:text-slate-400">
+            5-Member Governing Body
+          </p>
+        </div>
+
+        <!-- Top Row: Chair & Vice Chair -->
+              <div class="grid md:grid-cols-2 gap-6 mb-6">
+          <div class="bg-slate-50 dark:bg-slate-950 border border-red-200 dark:border-red-900/60 rounded-xl p-6 flex items-start gap-4">
+            <img
+              src="https://mc-heads.net/avatar/b240315bcf4f40789c65f932f49f9b5b"
+              alt="Central Committee Chair"
+              class="w-12 h-12 rounded-xl shrink-0 bg-slate-200 dark:bg-slate-800 object-cover"
+              onerror="this.src='https://placehold.co/64x64/b91c1c/ffffff?text=C'"
+           
+            </div>
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-red-700 dark:text-red-400">Party Leadership</span>
+              <h3 class="text-lg font-bold text-slate-900 dark:text-white mt-0.5">Kaiserin Anthropy</h3>
+              <p class="text-sm font-medium text-red-700 dark:text-red-400">Central Committee Chairwoman</p>
+              <p class="text-xs text-slate-600 dark:text-slate-400 mt-2 leading-relaxed">
+                Coordinates Party Strategy, and Represents the Workers' Party as its Spokesperson in Redmont.
+              </p>
+            </div>
+          </div>
+
+          <div class="bg-slate-50 dark:bg-slate-950 border border-red-200 dark:border-red-900/60 rounded-xl p-6 flex items-start gap-4">
+           <img
+              src="https://mc-heads.net/avatar/49149142386a42f09687242afe812dab"
+              alt="Central Committee Chair"
+              class="w-12 h-12 rounded-xl shrink-0 bg-slate-200 dark:bg-slate-800 object-cover"
+              onerror="this.src='https://placehold.co/64x64/b91c1c/ffffff?text=C'"
+           
+            </div>
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-red-700 dark:text-red-400">Party Leadership</span>
+              <h3 class="text-lg font-bold text-slate-900 dark:text-white mt-0.5">EATB</h3>
+              <p class="text-sm font-medium text-red-700 dark:text-red-400">Central Committee Vice Chairman</p>
+              <p class="text-xs text-slate-600 dark:text-slate-400 mt-2 leading-relaxed">
+                Supports the Chair in Party Management, Coordination, and Member Outreach.
+              </p>
+            </div>
+          </div>
+        </div>
+
+              <!-- Bottom Row: 3 Central Committee Members -->
+        <div class="grid md:grid-cols-3 gap-6">
+          <div class="bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl p-6 flex items-start gap-4">
+            <img
+              src="https://mc-heads.net/avatar/d458bdc409a34d9eaa1e77493fe3aaa2/nohelm"
+              alt="Central Committee Member"
+              class="w-11 h-11 rounded-xl shrink-0 bg-slate-200 dark:bg-slate-800 object-cover"
+              onerror="this.src='https://placehold.co/64x64/334155/ffffff?text=CC'"
+            />
+            <div>
+              <h3 class="text-base font-bold text-slate-900 dark:text-white">TrueDarklander</h3>
+              <p class="text-sm font-medium text-red-700 dark:text-red-400 mt-0.5">Central Committee Member</p>
+              <p class="text-xs text-slate-600 dark:text-slate-400 mt-2 leading-relaxed">
+                xxx
+              </p>
+            </div>
+          </div>
+
+          <div class="bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl p-6 flex items-start gap-4">
+            <img
+              src="https://mc-heads.net/avatar/932e8e65736c454db028eff512470c55"
+              alt="Central Committee Member"
+              class="w-11 h-11 rounded-xl shrink-0 bg-slate-200 dark:bg-slate-800 object-cover"
+              onerror="this.src='https://placehold.co/64x64/334155/ffffff?text=CC'"
+            />
+            <div>
+              <h3 class="text-base font-bold text-slate-900 dark:text-white">.Sam41722</h3>
+              <p class="text-sm font-medium text-red-700 dark:text-red-400 mt-0.5">Central Committee Member</p>
+              <p class="text-xs text-slate-600 dark:text-slate-400 mt-2 leading-relaxed">
+                xxx
+              </p>
+            </div>
+          </div>
+
+          <div class="bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl p-6 flex items-start gap-4">
+            <img
+              src="https://mc-heads.net/avatar/f65a80cfb28c4f8bba05608185efdc49"
+              alt="Central Committee Member"
+              class="w-11 h-11 rounded-xl shrink-0 bg-slate-200 dark:bg-slate-800 object-cover"
+              onerror="this.src='https://placehold.co/64x64/334155/ffffff?text=CC'"
+            />
+            <div>
+              <h3 class="text-base font-bold text-slate-900 dark:text-white">EmeraldGuuy</h3>
+              <p class="text-sm font-medium text-red-700 dark:text-red-400 mt-0.5">Central Committee Member</p>
+              <p class="text-xs text-slate-600 dark:text-slate-400 mt-2 leading-relaxed">
+                xxx
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Dated Dispatches / Party Resolutions -->
+    <section id="dispatches" class="py-16 sm:py-20 bg-slate-50 dark:bg-slate-950 transition-colors reveal">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-3 border-b border-slate-200 dark:border-slate-800 pb-5">
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-widest text-red-700 dark:text-red-400">Pressroom</span>
+            <h2 class="mt-1.5 text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">Dispatches & Resolutions</h2>
+          </div>
+          <p class="text-sm text-slate-600 dark:text-slate-400">Chronological party statements and updates.</p>
+        </div>
+
+        <div class="divide-y divide-slate-200 dark:divide-slate-800 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden shadow-sm">
+          <article class="p-6 flex flex-col sm:flex-row sm:items-start justify-between gap-4 hover:bg-slate-50/70 dark:hover:bg-slate-800/40 transition">
+            <div class="sm:w-36 shrink-0">
+              <time class="text-xs font-mono font-semibold text-slate-500 dark:text-slate-400">DEC 21, 2026</time>
+              <span class="block mt-1 w-fit text-[10px] font-bold uppercase tracking-wider text-red-700 dark:text-red-400 bg-red-50 dark:bg-red-950/60 px-2 py-0.5 rounded">Resolution</span>
+            </div>
+            <div class="flex-1">
+              <h3 class="text-base font-bold text-slate-900 dark:text-white">Launch of the Public New Player Help Portal</h3>
+              <p class="text-sm text-slate-600 dark:text-slate-400 mt-1.5 leading-relaxed">
+                The Workers' Party of Redmont has published a comprehensive citizen starter guide covering University trades, essential commands, government structure, and passport applications.
+              </p>
+            </div>
+          </article>
+
+          <article class="p-6 flex flex-col sm:flex-row sm:items-start justify-between gap-4 hover:bg-slate-50/70 dark:hover:bg-slate-800/40 transition">
+            <div class="sm:w-36 shrink-0">
+              <time class="text-xs font-mono font-semibold text-slate-500 dark:text-slate-400">DEC 10, 2026</time>
+              <span class="block mt-1 w-fit text-[10px] font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded">Dispatch</span>
+            </div>
+            <div class="flex-1">
+              <h3 class="text-base font-bold text-slate-900 dark:text-white">Fair Labor & Housing Stability Agenda</h3>
+              <p class="text-sm text-slate-600 dark:text-slate-400 mt-1.5 leading-relaxed">
+                Our caucus continues to advocate for predictable leasehold protections, balanced taxation, and clear pathways for new citizens entering Redmont's economy.
+              </p>
+            </div>
+          </article>
+
+          <article class="p-6 flex flex-col sm:flex-row sm:items-start justify-between gap-4 hover:bg-slate-50/70 dark:hover:bg-slate-800/40 transition">
+            <div class="sm:w-36 shrink-0">
+              <time class="text-xs font-mono font-semibold text-slate-500 dark:text-slate-400">NOV 28, 2026</time>
+              <span class="block mt-1 w-fit text-[10px] font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded">Statement</span>
+            </div>
+            <div class="flex-1">
+              <h3 class="text-base font-bold text-slate-900 dark:text-white">Central Committee Session Summary</h3>
+              <p class="text-sm text-slate-600 dark:text-slate-400 mt-1.5 leading-relaxed">
+                The 5-member Central Committee reviewed upcoming legislative priorities and reaffirmed our commitment to open charter governance and active citizen outreach.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. New Player Help — Complete Portal Guide -->
+    <section id="new-player-help" class="py-16 sm:py-24 bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 transition-colors reveal">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="border-b border-slate-200 dark:border-slate-800 pb-6 mb-8">
+          <span class="text-xs font-semibold uppercase tracking-widest text-red-700 dark:text-red-400">Citizen Handbook</span>
+          <h2 class="mt-1.5 text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">New Player Help</h2>
+          <p class="mt-2.5 text-sm sm:text-base text-slate-600 dark:text-slate-400 max-w-3xl">
+            Everything you need to get started in the Commonwealth of Redmont—from earning your first paycheck and navigating the map to getting your passport and voting. Click any <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">/command</code> to copy it.
+          </p>
+        </div>
+
+        <!-- Editorial Tab Navigation -->
+        <div class="flex flex-wrap gap-2 mb-8" role="tablist" aria-label="New Player Help sections">
+          <button data-guide="university" class="guide-tab-btn active px-4 py-2.5 rounded-lg text-sm font-semibold border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 transition">
+            1. University & Jobs
+          </button>
+          <button data-guide="commands" class="guide-tab-btn px-4 py-2.5 rounded-lg text-sm font-semibold border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 transition">
+            2. Important Commands
+          </button>
+          <button data-guide="regions" class="guide-tab-btn px-4 py-2.5 rounded-lg text-sm font-semibold border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 transition">
+            3. Cities, Towns & Districts
+          </button>
+          <button data-guide="passport" class="guide-tab-btn px-4 py-2.5 rounded-lg text-sm font-semibold border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 transition">
+            4. Getting a Passport
+          </button>
+        </div>
+
+        <!-- Guide Panels -->
+        <div class="bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 sm:p-8 shadow-sm">
+
+          <!-- PANEL 1: 1. Getting a Trade or Profession from the University -->
+          <div id="guide-university" class="guide-panel space-y-8">
+            <div>
+              <h3 class="text-2xl font-bold text-slate-900 dark:text-white">1. Getting a Trade or Profession from the University</h3>
+              <p class="mt-2 text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+                Getting your first trade or profession from the University allows you to earn money from trade payments and unlock custom crafting recipes exclusive to that role. You also earn <strong class="text-slate-900 dark:text-white">$300</strong> for your first passed exam.
+              </p>
+            </div>
+
+            <!-- 6 Steps -->
+            <ol class="space-y-4">
+              <li class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 flex gap-4">
+                <span class="w-7 h-7 rounded-full bg-red-700 dark:bg-red-600 text-white font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">1</span>
+                <div class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+                  <strong class="text-slate-900 dark:text-white block text-base mb-1">Go to the University</strong>
+                  Use <code class="copy-cmd font-mono text-xs font-semibold px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-red-700 dark:text-red-400" data-cmd="/university">/university</code> (teleports right outside the school).
+                </div>
+              </li>
+
+              <li class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 flex gap-4">
+                <span class="w-7 h-7 rounded-full bg-red-700 dark:bg-red-600 text-white font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">2</span>
+                <div class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+                  <strong class="text-slate-900 dark:text-white block text-base mb-1">Pick the Right Job</strong>
+                  Jobs are balanced—a miner earns about the same as a farmer. You can quit anytime with <code class="copy-cmd font-mono text-xs font-semibold px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-red-700 dark:text-red-400" data-cmd="/quit <job>">/quit &lt;job&gt;</code>.
+                  <div class="mt-2.5 p-3 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-xs">
+                    <strong class="text-slate-900 dark:text-white">Tip:</strong> You can hold up to <strong class="text-slate-900 dark:text-white">2 trades</strong> at the same time, but only <strong class="text-slate-900 dark:text-white">1 profession</strong>.
+                  </div>
+                </div>
+              </li>
+
+              <li class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 flex gap-4">
+                <span class="w-7 h-7 rounded-full bg-red-700 dark:bg-red-600 text-white font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">3</span>
+                <div class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed w-full">
+                  <strong class="text-slate-900 dark:text-white block text-base mb-2">Follow the Colored Line to Your School</strong>
+                  <div class="grid sm:grid-cols-2 gap-2.5">
+                    <div class="flex items-center gap-2.5 p-2.5 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
+                      <span class="w-3 h-3 rounded-full bg-emerald-500 shrink-0"></span>
+                      <span><strong>Green:</strong> School of Sociology & Economy</span>
+                    </div>
+                    <div class="flex items-center gap-2.5 p-2.5 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
+                      <span class="w-3 h-3 rounded-full bg-red-600 shrink-0"></span>
+                      <span><strong>Red:</strong> School of Vocational Training (e.g., Miner)</span>
+                    </div>
+                    <div class="flex items-center gap-2.5 p-2.5 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
+                      <span class="w-3 h-3 rounded-full bg-amber-400 shrink-0"></span>
+                      <span><strong>Yellow:</strong> School of Construction & Engineering</span>
+                    </div>
+                    <div class="flex items-center gap-2.5 p-2.5 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
+                      <span class="w-3 h-3 rounded-full bg-blue-500 shrink-0"></span>
+                      <span><strong>Blue:</strong> School of Law & Politics</span>
+                    </div>
+                  </div>
+                </div>
+              </li>
+
+              <li class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 flex gap-4">
+                <span class="w-7 h-7 rounded-full bg-red-700 dark:bg-red-600 text-white font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">4</span>
+                <div class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+                  <strong class="text-slate-900 dark:text-white block text-base mb-1">Find the Exam Room</strong>
+                  Check the sign outside the elevator.
+                  <div class="mt-2.5 p-3 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-xs">
+                    <strong class="text-slate-900 dark:text-white">Elevator Tip:</strong> Iron blocks placed above/below each other are elevators &mdash; <strong>jump</strong> to go one floor up, <strong>shift</strong> to go one floor down.
+                  </div>
+                </div>
+              </li>
+
+              <li class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 flex gap-4">
+                <span class="w-7 h-7 rounded-full bg-red-700 dark:bg-red-600 text-white font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">5</span>
+                <div class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+                  <strong class="text-slate-900 dark:text-white block text-base mb-1">Complete the Exam</strong>
+                  Right-click the lectern to start the exam. Use the wiki job guides or <code class="copy-cmd font-mono text-xs font-semibold px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-red-700 dark:text-red-400" data-cmd="/jobguide-miner">/jobguide-&lt;job&gt;</code> (e.g., <code class="copy-cmd font-mono text-xs font-semibold px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-red-700 dark:text-red-400" data-cmd="/jobguide-miner">/jobguide-miner</code>) if you need help. It may take one or two tries.
+                </div>
+              </li>
+
+              <li class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 flex gap-4">
+                <span class="w-7 h-7 rounded-full bg-emerald-600 text-white font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">6</span>
+                <div class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+                  <strong class="text-slate-900 dark:text-white block text-base mb-1">Done!</strong>
+                  You receive your job and <strong class="text-slate-900 dark:text-white">$300</strong>.
+                </div>
+              </li>
+            </ol>
+
+            <!-- What Now: Wild vs Everwild -->
+            <div class="pt-4 border-t border-slate-200 dark:border-slate-800">
+              <h4 class="text-lg font-bold text-slate-900 dark:text-white mb-3">What Now? (Wild vs. Everwild &mdash; accessed via the airport)</h4>
+              <div class="grid sm:grid-cols-2 gap-4 mb-4">
+                <div class="bg-white dark:bg-slate-900 border border-emerald-200 dark:border-emerald-900/60 rounded-xl p-4">
+                  <div class="flex items-center gap-2 font-bold text-slate-900 dark:text-white">
+                    <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
+                    Wild (Green)
+                  </div>
+                  <p class="text-sm text-slate-600 dark:text-slate-400 mt-1.5">Keep Inventory <strong class="text-slate-900 dark:text-white">ON</strong>, land claiming <strong class="text-slate-900 dark:text-white">enabled</strong>.</p>
+                </div>
+                <div class="bg-white dark:bg-slate-900 border border-red-200 dark:border-red-900/60 rounded-xl p-4">
+                  <div class="flex items-center gap-2 font-bold text-slate-900 dark:text-white">
+                    <span class="w-3 h-3 rounded-full bg-red-600"></span>
+                    Everwild (Red)
+                  </div>
+                  <p class="text-sm text-slate-600 dark:text-slate-400 mt-1.5">Keep Inventory <strong class="text-slate-900 dark:text-white">OFF</strong>, land claiming <strong class="text-slate-900 dark:text-white">disabled</strong>.</p>
+                </div>
+              </div>
+              <p class="text-sm text-slate-600 dark:text-slate-300">
+                Earn money via trade payments and sell materials to player-run shops using <code class="copy-cmd font-mono text-xs font-semibold px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-red-700 dark:text-red-400" data-cmd="/find <item>">/find &lt;item&gt;</code> and clicking <strong>"Sell for Best Price"</strong>.
+              </p>
+            </div>
+          </div>
+
+          <!-- PANEL 2: 2. Important Commands -->
+          <div id="guide-commands" class="guide-panel hidden space-y-8">
+            <div>
+              <h3 class="text-2xl font-bold text-slate-900 dark:text-white">2. Important Commands</h3>
+              <p class="mt-2 text-sm text-slate-600 dark:text-slate-400">
+                Click any command badge below to copy it straight to your clipboard.
+              </p>
+            </div>
+
+            <!-- Category 1: Buying & Selling -->
+            <div>
+              <h4 class="text-sm font-bold uppercase tracking-wider text-red-700 dark:text-red-400 mb-3">Buying & Selling Items</h4>
+              <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden divide-y divide-slate-200 dark:divide-slate-800">
+                <div class="p-3.5 sm:px-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                  <code class="copy-cmd font-mono text-xs font-semibold px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-red-700 dark:text-red-400 w-fit" data-cmd="/find">/find</code>
+                  <span class="text-sm text-slate-600 dark:text-slate-400 sm:text-right">Hold an item and run to buy or sell at player shops.</span>
+                </div>
+                <div class="p-3.5 sm:px-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                  <code class="copy-cmd font-mono text-xs font-semibold px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-red-700 dark:text-red-400 w-fit" data-cmd="/find Cobblestone">/find &lt;item&gt;</code>
+                  <span class="text-sm text-slate-600 dark:text-slate-400 sm:text-right">Search shops by item name (e.g., <code>/find Cobblestone</code>).</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Category 2: Navigating the City & Warps -->
+            <div>
+              <h4 class="text-sm font-bold uppercase tracking-wider text-red-700 dark:text-red-400 mb-3">Navigating the City & Warps</h4>
+              <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden divide-y divide-slate-200 dark:divide-slate-800">
+                <div class="p-3.5 sm:px-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                  <code class="copy-cmd font-mono text-xs font-semibold px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-red-700 dark:text-red-400 w-fit" data-cmd="/gps c123">/gps &lt;region&gt;</code>
+                  <span class="text-sm text-slate-600 dark:text-slate-400 sm:text-right">Displays a directional arrow to a region (e.g., <code>/gps c123</code>).</span>
+                </div>
+                <div class="p-3.5 sm:px-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                  <code class="copy-cmd font-mono text-xs font-semibold px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-red-700 dark:text-red-400 w-fit" data-cmd="/directions <region>">/directions &lt;region&gt;</code>
+                  <span class="text-sm text-slate-600 dark:text-slate-400 sm:text-right">Shows a step-by-step public transit route.</span>
+                </div>
+                <div class="p-3.5 sm:px-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                  <code class="copy-cmd font-mono text-xs font-semibold px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-red-700 dark:text-red-400 w-fit" data-cmd="/compass <coords>">/compass &lt;coords&gt;</code>
+                  <span class="text-sm text-slate-600 dark:text-slate-400 sm:text-right">Leads you directly to specific coordinates.</span>
+                </div>
+                <div class="p-3.5 sm:px-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                  <div class="flex flex-wrap gap-1.5">
+                    <code class="copy-cmd font-mono text-xs font-semibold px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-red-700 dark:text-red-400" data-cmd="/home <home>">/home &lt;home&gt;</code>
+                    <code class="copy-cmd font-mono text-xs font-semibold px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-red-700 dark:text-red-400" data-cmd="/sethome <home>">/sethome &lt;home&gt;</code>
+                    <code class="copy-cmd font-mono text-xs font-semibold px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-red-700 dark:text-red-400" data-cmd="/delhome <home>">/delhome &lt;home&gt;</code>
+                  </div>
+                  <span class="text-sm text-slate-600 dark:text-slate-400 sm:text-right">Manage saved personal homes.</span>
+                </div>
+                <div class="p-3.5 sm:px-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                  <div class="flex flex-wrap gap-1.5">
+                    <code class="copy-cmd font-mono text-xs font-semibold px-2 py-1 rounded bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-red-700 dark:text-red-400" data-cmd="/spawn">/spawn</code>
+                    <code class="copy-cmd font-mono text-xs font-semibold px-2 py-1 rounded bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-red-700 dark:text-red-400" data-cmd="/spawn-north">/spawn-north</code>
+                    <code class="copy-cmd font-mono text-xs font-semibold px-2 py-1 rounded bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-red-700 dark:text-red-400" data-cmd="/spawn-south">/spawn-south</code>
+                  </div>
+                  <span class="text-sm text-slate-600 dark:text-slate-400 sm:text-right">Main city spawns (Reveille).</span>
+                </div>
+                <div class="p-3.5 sm:px-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                  <div class="flex flex-wrap gap-1.5">
+                    <code class="copy-cmd font-mono text-xs font-semibold px-2 py-1 rounded bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-red-700 dark:text-red-400" data-cmd="/oakridge">/oakridge</code>
+                    <code class="copy-cmd font-mono text-xs font-semibold px-2 py-1 rounded bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-red-700 dark:text-red-400" data-cmd="/aventura">/aventura</code>
+                    <code class="copy-cmd font-mono text-xs font-semibold px-2 py-1 rounded bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-red-700 dark:text-red-400" data-cmd="/willow">/willow</code>
+                    <code class="copy-cmd font-mono text-xs font-semibold px-2 py-1 rounded bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-red-700 dark:text-red-400" data-cmd="/university">/university</code>
+                    <code class="copy-cmd font-mono text-xs font-semibold px-2 py-1 rounded bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-red-700 dark:text-red-400" data-cmd="/crates">/crates</code>
+                  </div>
+                  <span class="text-sm text-slate-600 dark:text-slate-400 sm:text-right">Town, district, University, and crates warps.</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Category 3: Realty -->
+            <div>
+              <h4 class="text-sm font-bold uppercase tracking-wider text-red-700 dark:text-red-400 mb-3">Realty (Plots, Apartments & Regions)</h4>
+              <div class="mb-3 p-3.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs sm:text-sm text-slate-600 dark:text-slate-300">
+                <strong class="text-slate-900 dark:text-white">Terminology:</strong>
+                <strong>Leasehold</strong> = plot you rent (e.g., apartment) &bull;
+                <strong>Freehold</strong> = plot you own (e.g., house) &bull;
+                <strong>Region</strong> = term for both.
+              </div>
+              <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden divide-y divide-slate-200 dark:divide-slate-800">
+                <div class="p-3.5 sm:px-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                  <code class="copy-cmd font-mono text-xs font-semibold px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-red-700 dark:text-red-400 w-fit" data-cmd="/rl">/rl</code>
+                  <span class="text-sm text-slate-600 dark:text-slate-400 sm:text-right">Help menu for all Realty commands.</span>
+                </div>
+                <div class="p-3.5 sm:px-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                  <code class="copy-cmd font-mono text-xs font-semibold px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-red-700 dark:text-red-400 w-fit" data-cmd="/rl search">/rl search</code>
+                  <span class="text-sm text-slate-600 dark:text-slate-400 sm:text-right">Search available apartments or plots.</span>
+                </div>
+                <div class="p-3.5 sm:px-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                  <code class="copy-cmd font-mono text-xs font-semibold px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-red-700 dark:text-red-400 w-fit" data-cmd="/rl add <player> <region>">/rl add &lt;player&gt; &lt;region&gt;</code>
+                  <span class="text-sm text-slate-600 dark:text-slate-400 sm:text-right">Add a player to your rented or owned region.</span>
+                </div>
+                <div class="p-3.5 sm:px-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                  <code class="copy-cmd font-mono text-xs font-semibold px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-red-700 dark:text-red-400 w-fit" data-cmd="/rl remove <player> <region>">/rl remove &lt;player&gt; &lt;region&gt;</code>
+                  <span class="text-sm text-slate-600 dark:text-slate-400 sm:text-right">Remove a player from your region.</span>
+                </div>
+                <div class="p-3.5 sm:px-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                  <code class="copy-cmd font-mono text-xs font-semibold px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-red-700 dark:text-red-400 w-fit" data-cmd="/rl info <region>">/rl info &lt;region&gt;</code>
+                  <span class="text-sm text-slate-600 dark:text-slate-400 sm:text-right">View owner, price, period, and region info.</span>
+                </div>
+                <div class="p-3.5 sm:px-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                  <code class="copy-cmd font-mono text-xs font-semibold px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-red-700 dark:text-red-400 w-fit" data-cmd="/rl history <region>">/rl history &lt;region&gt;</code>
+                  <span class="text-sm text-slate-600 dark:text-slate-400 sm:text-right">View ownership and rental history.</span>
+                </div>
+                <div class="p-3.5 sm:px-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                  <code class="copy-cmd font-mono text-xs font-semibold px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-red-700 dark:text-red-400 w-fit" data-cmd="/rl rent <region>">/rl rent &lt;region&gt;</code>
+                  <span class="text-sm text-slate-600 dark:text-slate-400 sm:text-right">Rent a region remotely.</span>
+                </div>
+                <div class="p-3.5 sm:px-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                  <code class="copy-cmd font-mono text-xs font-semibold px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-red-700 dark:text-red-400 w-fit" data-cmd="/rl unrent <region>">/rl unrent &lt;region&gt;</code>
+                  <span class="text-sm text-slate-600 dark:text-slate-400 sm:text-right">Unrent a region (refunds remainder of lease period).</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Category 4: Jobs, Staff, Health, Locking, Other -->
+            <div class="grid md:grid-cols-2 gap-6">
+              <div>
+                <h4 class="text-sm font-bold uppercase tracking-wider text-red-700 dark:text-red-400 mb-3">Jobs</h4>
+                <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl divide-y divide-slate-200 dark:divide-slate-800 text-sm">
+                  <div class="p-3 flex justify-between gap-2"><code class="copy-cmd font-mono text-xs font-semibold px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-red-700 dark:text-red-400" data-cmd="/jobguides">/jobguides</code><span class="text-slate-500 dark:text-slate-400 text-xs">Wiki job guides</span></div>
+                  <div class="p-3 flex justify-between gap-2"><code class="copy-cmd font-mono text-xs font-semibold px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-red-700 dark:text-red-400" data-cmd="/jobguide-<job>">/jobguide-&lt;job&gt;</code><span class="text-slate-500 dark:text-slate-400 text-xs">Specific job guide</span></div>
+                  <div class="p-3 flex justify-between gap-2"><code class="copy-cmd font-mono text-xs font-semibold px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-red-700 dark:text-red-400" data-cmd="/quitjob <job>">/quitjob &lt;job&gt;</code><span class="text-slate-500 dark:text-slate-400 text-xs">Quit a job</span></div>
+                  <div class="p-3 flex justify-between gap-2"><code class="copy-cmd font-mono text-xs font-semibold px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-red-700 dark:text-red-400" data-cmd="/quitprofession <prof>">/quitprofession &lt;prof&gt;</code><span class="text-slate-500 dark:text-slate-400 text-xs">Quit profession</span></div>
+                  <div class="p-3 flex justify-between gap-2"><code class="copy-cmd font-mono text-xs font-semibold px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-red-700 dark:text-red-400" data-cmd="/jobs <player>">/jobs &lt;player&gt;</code><span class="text-slate-500 dark:text-slate-400 text-xs">See player's jobs</span></div>
+                  <div class="p-3 flex justify-between gap-2"><code class="copy-cmd font-mono text-xs font-semibold px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-red-700 dark:text-red-400" data-cmd="/setprefix <job>">/setprefix &lt;job&gt;</code><span class="text-slate-500 dark:text-slate-400 text-xs">Set chat/tab prefix</span></div>
+                </div>
+              </div>
+
+              <div class="space-y-5">
+                <div>
+                  <h4 class="text-sm font-bold uppercase tracking-wider text-red-700 dark:text-red-400 mb-3">Staff & Health</h4>
+                  <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl divide-y divide-slate-200 dark:divide-slate-800 text-sm">
+                    <div class="p-3 flex justify-between items-center gap-2"><code class="copy-cmd font-mono text-xs font-semibold px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-red-700 dark:text-red-400 shrink-0" data-cmd="/ticket">/ticket</code><span class="text-slate-500 dark:text-slate-400 text-xs text-right">Only when you genuinely need staff help (e.g., apartment subregion).</span></div>
+                    <div class="p-3 flex justify-between items-center gap-2"><code class="copy-cmd font-mono text-xs font-semibold px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-red-700 dark:text-red-400" data-cmd="/health symptoms">/health symptoms</code><span class="text-slate-500 dark:text-slate-400 text-xs">Check symptoms</span></div>
+                    <div class="p-3 flex justify-between items-center gap-2"><code class="copy-cmd font-mono text-xs font-semibold px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-red-700 dark:text-red-400" data-cmd="/health">/health</code><span class="text-slate-500 dark:text-slate-400 text-xs">Health commands</span></div>
+                  </div>
+                </div>
+
+                <div>
+                  <h4 class="text-sm font-bold uppercase tracking-wider text-red-700 dark:text-red-400 mb-3">Locking & Other Useful Commands</h4>
+                  <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl divide-y divide-slate-200 dark:divide-slate-800 text-sm">
+                    <div class="p-3 flex justify-between items-center gap-2"><div class="flex gap-1.5"><code class="copy-cmd font-mono text-xs font-semibold px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-red-700 dark:text-red-400" data-cmd="/lock">/lock</code><code class="copy-cmd font-mono text-xs font-semibold px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-red-700 dark:text-red-400" data-cmd="/unlock">/unlock</code></div><span class="text-slate-500 dark:text-slate-400 text-xs text-right">Right-click chest, barrel, or container.</span></div>
+                    <div class="p-3 flex justify-between items-center gap-2"><code class="copy-cmd font-mono text-xs font-semibold px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-red-700 dark:text-red-400" data-cmd="/about">/about</code><span class="text-slate-500 dark:text-slate-400 text-xs">Shows playtime</span></div>
+                    <div class="p-3 flex justify-between items-center gap-2"><code class="copy-cmd font-mono text-xs font-semibold px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-red-700 dark:text-red-400" data-cmd="/laws">/laws</code><span class="text-slate-500 dark:text-slate-400 text-xs">Link to laws</span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- PANEL 3: 3. Cities, Towns, and Districts -->
+          <div id="guide-regions" class="guide-panel hidden space-y-6">
+            <div>
+              <h3 class="text-2xl font-bold text-slate-900 dark:text-white">3. Cities, Towns, and Districts</h3>
+              <p class="mt-2 text-sm text-slate-600 dark:text-slate-400">
+                How the Commonwealth of Redmont and its sister server are organized.
+              </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-5">
+              <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-red-700 dark:text-red-400">Country</span>
+                <h4 class="text-lg font-bold text-slate-900 dark:text-white mt-0.5">Redmont</h4>
+                <p class="mt-2 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                  The entire nation is called the <strong>Commonwealth of Redmont</strong>, or simply Redmont. It is governed by nationally elected Executive &amp; Legislative branches. Congress has <strong>11 representatives</strong> and <strong>6 senators</strong>, alongside a President &amp; Vice President and <strong>9 executive departments</strong>.
+                </p>
+              </div>
+
+              <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400">City</span>
+                <h4 class="text-lg font-bold text-slate-900 dark:text-white mt-0.5">Reveille</h4>
+                <p class="mt-2 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                  Reveille is the capital city and the only official &ldquo;city&rdquo; in Redmont. The City of Reveille does not have a local government and is governed federally by Congress &amp; the Executive, whose headquarters are located in Reveille.
+                </p>
+              </div>
+
+              <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 md:col-span-2">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">Towns</span>
+                <h4 class="text-lg font-bold text-slate-900 dark:text-white mt-0.5">Oakridge, Aventura &amp; Willow</h4>
+                <p class="mt-2 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                  Redmont&rsquo;s towns include <strong>Oakridge</strong> and <strong>Aventura</strong>, each with its own theme, locally elected town council, and mayor who govern local bylaws and development, along with <strong>Willow</strong>, Redmont&rsquo;s farming community. Visit them via <code class="copy-cmd font-mono text-xs font-semibold px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-red-700 dark:text-red-400" data-cmd="/oakridge">/oakridge</code>, <code class="copy-cmd font-mono text-xs font-semibold px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-red-700 dark:text-red-400" data-cmd="/aventura">/aventura</code>, or <code class="copy-cmd font-mono text-xs font-semibold px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-red-700 dark:text-red-400" data-cmd="/willow">/willow</code>.
+                </p>
+              </div>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-5">
+              <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-purple-700 dark:text-purple-400">International Relations</span>
+                <h4 class="text-lg font-bold text-slate-900 dark:text-white mt-0.5">StateCraft (SC)</h4>
+                <p class="mt-2 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                  DemocracyCraft's sister server, <strong>StateCraft (SC)</strong>, is a British-style server with a Parliament and Ministries rather than Congress and Departments. It consists of the country <strong>Alexandria</strong> and the city <strong>New Hamilton</strong> (with no towns or districts).
+                </p>
+              </div>
+
+              <div class="bg-white dark:bg-slate-900 border border-dashed border-slate-300 dark:border-slate-700 rounded-xl p-5">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-purple-700 dark:text-purple-400">International Relations</span>
+                <h4 class="text-lg font-bold text-slate-900 dark:text-white mt-0.5">[Partner Server Name] &mdash; Editable Duplicate</h4>
+                <p class="mt-2 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                  Add details here for a second sister server or international partner, including its government style, capital city, and key towns or districts.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- PANEL 4: 4. Getting a Passport -->
+          <div id="guide-passport" class="guide-panel hidden space-y-6">
+            <div>
+              <h3 class="text-2xl font-bold text-slate-900 dark:text-white">4. Getting a Passport</h3>
+              <p class="mt-2 text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+                A passport is required to vote and register a legal roleplay name. You obtain it from the Department of State (DOS) building.
+              </p>
+            </div>
+
+            <ol class="space-y-4">
+              <li class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 flex gap-4">
+                <span class="w-7 h-7 rounded-full bg-red-700 dark:bg-red-600 text-white font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">1</span>
+                <div class="text-sm text-slate-700 dark:text-slate-300">
+                  <strong class="text-slate-900 dark:text-white block text-base mb-1">Check Playtime</strong>
+                  You need <strong>6 hours of playtime</strong> before applying. Check yours with <code class="copy-cmd font-mono text-xs font-semibold px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-red-700 dark:text-red-400" data-cmd="/about">/about</code>.
+                </div>
+              </li>
+
+              <li class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 flex gap-4">
+                <span class="w-7 h-7 rounded-full bg-red-700 dark:bg-red-600 text-white font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">2</span>
+                <div class="text-sm text-slate-700 dark:text-slate-300">
+                  <strong class="text-slate-900 dark:text-white block text-base mb-1">Head to the DOS Building</strong>
+                  Go to <code class="copy-cmd font-mono text-xs font-semibold px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-red-700 dark:text-red-400" data-cmd="/spawn">/spawn</code> and use <code class="copy-cmd font-mono text-xs font-semibold px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-red-700 dark:text-red-400" data-cmd="/gps polls">/gps polls</code>.
+                </div>
+              </li>
+
+              <li class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 flex gap-4">
+                <span class="w-7 h-7 rounded-full bg-red-700 dark:bg-red-600 text-white font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">3</span>
+                <div class="text-sm text-slate-700 dark:text-slate-300">
+                  <strong class="text-slate-900 dark:text-white block text-base mb-1">Get the Application</strong>
+                  Enter the building and find NPC <strong>Samantha</strong>. <strong>Left-click (punch)</strong> her to receive a passport application.
+                </div>
+              </li>
+
+              <li class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 flex gap-4">
+                <span class="w-7 h-7 rounded-full bg-red-700 dark:bg-red-600 text-white font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">4</span>
+                <div class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+                  <strong class="text-slate-900 dark:text-white block text-base mb-1">Fill Out the Application</strong>
+                  <ul class="list-disc pl-5 space-y-1.5 mt-1">
+                    <li>Do <strong>not</strong> use real-life info (many players use their server join date as their DOB).</li>
+                    <li>Date of birth must use the strict format <code class="font-mono text-xs font-semibold px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800">YEAR-MONTH-DAY</code> (e.g., <code class="font-mono text-xs">2025-11-22</code> or <code class="font-mono text-xs">2025-01-01</code>).</li>
+                    <li>If you do not own or rent a plot, type <code class="copy-cmd font-mono text-xs font-semibold px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-red-700 dark:text-red-400" data-cmd="State_department_building">State_department_building</code> in the <strong>Home Address</strong> field.</li>
+                    <li>Once completed, click <strong>Submit</strong>.</li>
+                  </ul>
+                </div>
+              </li>
+
+              <li class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 flex gap-4">
+                <span class="w-7 h-7 rounded-full bg-red-700 dark:bg-red-600 text-white font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">5</span>
+                <div class="text-sm text-slate-700 dark:text-slate-300">
+                  <strong class="text-slate-900 dark:text-white block text-base mb-1">Send for Review</strong>
+                  <strong>Right-click (interact)</strong> with Samantha, place your completed application in the RedEx Parcel Drop box, and click the red <strong>Send</strong> button. Wait a few hours up to a few days.
+                </div>
+              </li>
+
+              <li class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 flex gap-4">
+                <span class="w-7 h-7 rounded-full bg-emerald-600 text-white font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">6</span>
+                <div class="text-sm text-slate-700 dark:text-slate-300">
+                  <strong class="text-slate-900 dark:text-white block text-base mb-1">Pick Up Your Passport & Vote</strong>
+                  Once mailed (via Discord or in-game), run <code class="copy-cmd font-mono text-xs font-semibold px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-red-700 dark:text-red-400" data-cmd="/gps postoffice">/gps postoffice</code> to pick it up. Then vote for House of Representatives, Senate, and President at <code class="copy-cmd font-mono text-xs font-semibold px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-red-700 dark:text-red-400" data-cmd="/gps polls">/gps polls</code>.
+                </div>
+              </li>
+            </ol>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 7. Footer -->
+  <footer class="bg-slate-950 text-slate-400 border-t border-slate-800 py-10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-6 text-sm">
+      <div class="flex items-center gap-3">
+        <div class="w-8 h-8 rounded-lg bg-red-700 dark:bg-red-600 text-white flex items-center justify-center font-black text-xs">
+          WPR
+        </div>
+        <div>
+          <span class="text-white font-semibold block leading-tight">Workers' Party of Redmont (WPR) &bull; DemocracyCraft</span>
+          <span class="text-xs text-slate-500">Commonwealth of Redmont Official Party Portal</span>
+        </div>
+      </div>
+      <div class="flex flex-wrap justify-center items-center gap-5 text-xs font-medium">
+        <a href="#overview" class="hover:text-white transition">Overview</a>
+        <a href="#platform" class="hover:text-white transition">Platform</a>
+        <a href="#committee" class="hover:text-white transition">Central Committee</a>
+        <a href="#dispatches" class="hover:text-white transition">Dispatches</a>
+        <a href="#new-player-help" class="hover:text-white transition">New Player Help</a>
+        <a href="https://discord.gg/your-invite" target="_blank" rel="noopener noreferrer" class="text-red-400 hover:text-red-300 transition">Join Discord</a>
+      </div>
+    </div>
   </footer>
 
+  <!-- Interactive Scripts -->
+  <script>
+    // Mobile Navigation Toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const hamburgerIcon = document.getElementById('hamburger-icon');
+    const closeIcon = document.getElementById('close-icon');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      const isHidden = mobileMenu.classList.contains('hidden');
+      mobileMenu.classList.toggle('hidden', !isHidden);
+      hamburgerIcon.classList.toggle('hidden', isHidden);
+      closeIcon.classList.toggle('hidden', !isHidden);
+    });
+
+    document.querySelectorAll('.mobile-link').forEach((link) => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        hamburgerIcon.classList.remove('hidden');
+        closeIcon.classList.add('hidden');
+      });
+    });
+
+    // New Player Help Tabs
+    const guideTabs = document.querySelectorAll('.guide-tab-btn');
+    const guidePanels = document.querySelectorAll('.guide-panel');
+
+    guideTabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const target = tab.getAttribute('data-guide');
+        guideTabs.forEach((t) => t.classList.remove('active'));
+        tab.classList.add('active');
+        guidePanels.forEach((panel) => {
+          panel.classList.toggle('hidden', panel.id !== `guide-${target}`);
+        });
+      });
+    });
+
+    // Toast Notification helper
+    let toastTimeout;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const toastMessage = document.getElementById('toast-message');
+      toastMessage.textContent = message;
+      toast.classList.remove('hidden');
+      requestAnimationFrame(() => {
+        toast.classList.remove('translate-y-2', 'opacity-0');
+      });
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('translate-y-2', 'opacity-0');
+        setTimeout(() => toast.classList.add('hidden'), 300);
+      }, 2200);
+    }
+
+    document.querySelectorAll('.copy-cmd').forEach((el) => {
+      el.setAttribute('title', 'Click to copy');
+      el.addEventListener('click', () => {
+        const cmd = el.getAttribute('data-cmd') || el.textContent.trim();
+        const textarea = document.createElement('textarea');
+        textarea.value = cmd;
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.select();
+        try {
+          document.execCommand('copy');
+          showToast(`Copied: ${cmd}`);
+        } catch (err) {
+          showToast(`Select & copy: ${cmd}`);
+        }
+        document.body.removeChild(textarea);
+      });
+    });
+
+    // Parallax Scroll Effect on Hero
+    const heroBg = document.getElementById('hero-parallax-bg');
+    const heroFg = document.getElementById('hero-parallax-fg');
+    let ticking = false;
+
+    window.addEventListener('scroll', () => {
+      if (!ticking) {
+        window.requestAnimationFrame(() => {
+          const scrollY = window.scrollY;
+          if (scrollY < 900) {
+            if (heroBg) {
+              heroBg.style.transform = `translate3d(0, ${scrollY * 0.25}px, 0)`;
+            }
+            if (heroFg) {
+              heroFg.style.transform = `translate3d(0, ${scrollY * -0.12}px, 0)`;
+            }
+          }
+          ticking = false;
+        });
+        ticking = true;
+      }
+    }, { passive: true });
+
+    // Scroll Reveal Observer for Sections
+    const revealEls = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    revealEls.forEach((el) => revealObserver.observe(el));
+
+    // Quick Join Form Handler
+    const joinForm = document.getElementById('join-form');
+    if (joinForm) {
+      joinForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const input = document.getElementById('mc-username');
+        const name = input.value.trim();
+        if (name) {
+          showToast(`Thanks, ${name}! Join our Discord to complete membership.`);
+          input.value = '';
+        }
+      });
+    }
+  </script>
 </body>
 </html>
